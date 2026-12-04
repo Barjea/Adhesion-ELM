@@ -398,7 +398,6 @@ function initFormNavigation() {
 			  break;
 			}
 		}
-   } 
 
       if (randoSelected) {
         showSection('section-3-ffrp'); // Vers FFRP
