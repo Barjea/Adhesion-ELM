@@ -379,20 +379,26 @@ function initFormNavigation() {
     });
   }
  // 2. Activités -> FFRP (si rando), Santé (si autre sport), ou Signature/Loisirs (si loisirs uniquement)
-  const nextButtonActivities = document.getElementById('next-button-activities');
-  if (nextButtonActivities) {
-    nextButtonActivities.addEventListener('click', function() {
-    	const mevoRandoCheckbox = document.getElementById('multi-activite-sportive-1'); 
-      	const randoSelected = mevoRandoCheckbox && mevoRandoCheckbox.checked;
+	const nextButtonActivities = document.getElementById('next-button-activities');
+	  if (nextButtonActivities) {
+		nextButtonActivities.addEventListener('click', function() {
+		  const randoCheckbox = document.getElementById('multi-activite-sportive-1');
+		  const baladeDouceCheckbox = document.getElementById('multi-activite-sportive-2');
+		  const randoSelected = Boolean(
+			(randoCheckbox && randoCheckbox.checked) ||
+			(baladeDouceCheckbox && baladeDouceCheckbox.checked)
+		  );
 
-      let autreSportSelected = false;
-      for (let i = 1; i <= nbActiviteS; i++) {
-        const checkbox = document.getElementById(`multi-activite-sportive-${i}`);
-        if (checkbox && checkbox !== mevoRandoCheckbox && checkbox.checked) {
-          autreSportSelected = true;
-          break;
-        }
-      }                        
+		  let autreSportSelected = false;
+		  for (let i = 1; i <= nbActiviteS; i++) {
+			const checkbox = document.getElementById(`multi-activite-sportive-${i}`);
+			const isRandoOrBalade = checkbox === randoCheckbox || checkbox === baladeDouceCheckbox;
+			if (checkbox && !isRandoOrBalade && checkbox.checked) {
+			  autreSportSelected = true;
+			  break;
+			}
+		}
+   } 
 
       if (randoSelected) {
         showSection('section-3-ffrp'); // Vers FFRP
