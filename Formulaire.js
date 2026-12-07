@@ -456,7 +456,19 @@ function initFormulaire() {
 
     if (nomField) { nomField.value = memberData.nom; nomField.readOnly = true; nomField.style.backgroundColor = '#e9ecef'; nomField.style.cursor = 'not-allowed'; }
     if (prenomField) { prenomField.value = memberData.prenom; prenomField.readOnly = true; prenomField.style.backgroundColor = '#e9ecef'; prenomField.style.cursor = 'not-allowed'; }
-    if (dateNField) { dateNField.value = memberData.dateNaissance; dateNField.readOnly = true; dateNField.style.backgroundColor = '#e9ecef'; dateNField.style.cursor = 'not-allowed'; }
+    if (dateNField) {
+	  if (memberData.dateNaissance) {
+	    dateNField.value = memberData.dateNaissance;
+	    dateNField.readOnly = true;
+	    dateNField.style.backgroundColor = '#e9ecef';
+	    dateNField.style.cursor = 'not-allowed';
+	  } else {
+	    dateNField.value = '';
+	    dateNField.readOnly = false;
+	    dateNField.style.backgroundColor = '';
+	    dateNField.style.cursor = '';
+	  }
+	}
 
     document.getElementById('multi-adresse').value = memberData.adresse || '';
     document.getElementById('multi-ville').value = memberData.ville || '';
